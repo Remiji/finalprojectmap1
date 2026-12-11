@@ -119,19 +119,15 @@
                     mouseout: resetHighlight,
                 });
             }
+		
                                           
-			var tooltip = document.getElementById("chart"); 
-			
-            
 			geojson = L.geoJson(data, {
-            style:style,
-            onEachFeature: onEachFeature
-        }).bindTooltip(tooltip).addTo(map);
-		
-		
-			geojson.on('tooltipopen', function(e) {
-				makeChart(e.layer.feature.properties);
-			});
+    style:style,
+    onEachFeature: onEachFeature
+}).bindTooltip(function (layer){
+    return layer.feature.properties.community 
+           + '<p style="color:purple">' + layer.feature.properties.CHADXHPR_20211.toString() + ' people </p>';       
+}).addTo(map);
             
             var legend = L.control({position: 'bottomright'}); // Try the other three corners if you like.
 
